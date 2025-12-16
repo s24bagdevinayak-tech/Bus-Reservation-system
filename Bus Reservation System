@@ -1,0 +1,117 @@
+import java.util.Scanner;
+
+public class BusReservationSystem {
+
+    static boolean[] seats = new boolean[40];
+    static String[] passengerName = new String[40];
+    static int seatPrice = 500;
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n--- BUS RESERVATION SYSTEM ---");
+            System.out.println("1. View Seats");
+            System.out.println("2. Book Seat");
+            System.out.println("3. Cancel Seat");
+            System.out.println("4. View Booked Seats");
+            System.out.println("5. Total Revenue");
+            System.out.println("6. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    viewSeats();
+                    break;
+
+                case 2:
+                    bookSeat(sc);
+                    break;
+
+                case 3:
+                    cancelSeat(sc);
+                    break;
+
+                case 4:
+                    viewBookedSeats();
+                    break;
+
+                case 5:
+                    totalRevenue();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        } while (choice != 6);
+
+        sc.close();
+    }
+
+    static void viewSeats() {
+        System.out.println("\nSeat Status:");
+        for (int i = 0; i < seats.length; i++) {
+            if (seats[i])
+                System.out.println("Seat " + (i + 1) + " : Booked");
+            else
+                System.out.println("Seat " + (i + 1) + " : Available");
+        }
+    }
+
+    static void bookSeat(Scanner sc) {
+        System.out.print("Enter seat number to book (1-40): ");
+        int seatNo = sc.nextInt();
+
+        if (seatNo < 1 || seatNo > 40) {
+            System.out.println("Invalid seat number!");
+        } else if (seats[seatNo - 1]) {
+            System.out.println("Seat already booked!");
+        } else {
+            sc.nextLine();
+            System.out.print("Enter passenger name: ");
+            passengerName[seatNo - 1] = sc.nextLine();
+            seats[seatNo - 1] = true;
+            System.out.println("Seat booked successfully!");
+        }
+    }
+
+    static void cancelSeat(Scanner sc) {
+        System.out.print("Enter seat number to cancel: ");
+        int seatNo = sc.nextInt();
+
+        if (seatNo < 1 || seatNo > 40) {
+            System.out.println("Invalid seat number!");
+        } else if (!seats[seatNo - 1]) {
+            System.out.println("Seat is already available!");
+        } else {
+            seats[seatNo - 1] = false;
+            passengerName[seatNo - 1] = null;
+            System.out.println("Seat cancelled successfully!");
+        }
+    }
+
+    static void viewBookedSeats() {
+        System.out.println("\nBooked Seats:");
+        for (int i = 0; i < seats.length; i++) {
+            if (seats[i]) {
+                System.out.println("Seat " + (i + 1) + " : " + passengerName[i]);
+            }
+        }
+    }
+
+    static void totalRevenue() {
+        int bookedCount = 0;
+        for (boolean seat : seats) {
+            if (seat)
+                bookedCount++;
+        }
+        System.out.println("Total Revenue: Rs. " + (bookedCount * seatPrice));
+    }
+  }
+}
